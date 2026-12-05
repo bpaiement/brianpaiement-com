@@ -1,35 +1,29 @@
-# brianpaiement.com — Brian Paiement
+# brianpaiement.com
 
-A simple, elegant portfolio page: name, portrait, and logo-only links to
-X, Instagram, Threads, and GitHub (all `@brianpaiement`), over an animated
-drifting night sky.
-
-## Add your photo
-
-Save your portrait as **`photo.jpg`** in this folder (next to `index.html`).
-A vertical/portrait photo works best — it's displayed at a 4:5 ratio and
-cropped from the top, so leave a little headroom. Until then, an elegant
-"BP" placeholder is shown automatically.
-
-If you'd rather use a `.png`, change `src="photo.jpg"` in `index.html`.
-
-## Run it locally
-
-```bash
-cd brianpaiement-com
-python3 -m http.server 8173
-```
-
-Then open http://localhost:8173 in your browser.
+Portfolio scaffold (not final). Plain static HTML, CSS and JS. No build step, no framework.
 
 ## Files
 
-- `index.html` — page structure and social links
-- `style.css` — layout and styling
-- `script.js` — drifting stars, twinkle, shooting stars, pointer parallax
-  (pauses in background tabs; renders a still sky with `prefers-reduced-motion`)
+- `index.html`: page structure and copy. Every `TODO` is a placeholder for Brian.
+- `style.css`: layout and design tokens (Word and Wheat colours and fonts as CSS variables;
+  `data-theme="light"` or `data-theme="dark"` on `<html>` swaps the palette).
+- `script.js`: theme switcher and scroll reveals (IntersectionObserver).
+- `assets/`: hero screenshots (WebP), portrait, official App Store badges, and self-hosted fonts
+  (Outfit, Lora, Inter; OFL licences included).
+
+## Theme
+
+The header control marked `( dark )` / `( light )` toggles the palette. The first
+visit follows `prefers-color-scheme`. After a choice is made it is stored in
+`localStorage` under the key `theme`. A small script in the document head applies
+the theme before the first paint so the page does not flash.
+
+## Run locally
+
+    python3 -m http.server 8173
+
+Then open http://localhost:8173.
 
 ## Deploy
 
-Upload `index.html`, `style.css`, `script.js`, and `photo.jpg` to any static
-host (Cloudflare Pages, Netlify, GitHub Pages, etc.) — no build step needed.
+Upload the folder contents to any static host (Cloudflare Pages needs no build command; output directory is the root).

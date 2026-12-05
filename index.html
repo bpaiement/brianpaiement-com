@@ -4,59 +4,137 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Brian Paiement</title>
-  <meta name="description" content="Brian Paiement — portfolio. Find me on X, Instagram, Threads, and GitHub." />
-  <meta name="theme-color" content="#060913" />
+  <meta name="description" content="Brian Paiement. Selected websites and apps." />
+  <meta name="theme-color" content="#FAFAF8" />
   <meta property="og:title" content="Brian Paiement" />
-  <meta property="og:description" content="Find me on X, Instagram, Threads, and GitHub." />
+  <meta property="og:description" content="Selected websites and apps." />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      var KEY = "theme";
+      var stored = null;
+      try { stored = localStorage.getItem(KEY); } catch (e) {}
+      var theme = (stored === "dark" || stored === "light")
+        ? stored
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", theme === "dark" ? "#141416" : "#FAFAF8");
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/lora-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060913'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' fill='%23d3cfc0' text-anchor='middle'%3EBP%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAFAF8'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-weight='600' font-size='26' fill='%23805B18' text-anchor='middle'%3EBP%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+  <!-- SCAFFOLD, NOT FINAL. Flow modelled on a church site reference (stacked hero statement, bracketed links,
+       mission line, vertical rail, collage-style sections, big footer word). Name, title and photo treatment
+       borrow from two portfolio references. Fonts and colours are Word and Wheat's. -->
 
-  <main class="stage">
-    <div class="layout">
-      <!-- Photo — drop your photo in as photo.jpg next to this file (see README) -->
-      <figure class="portrait">
-        <div class="portrait-frame">
-          <img id="photo" src="photo.jpg" alt="Portrait of Brian Paiement" width="800" height="1000"
-               onerror="this.classList.add('is-missing')" />
-          <div class="portrait-fallback" aria-hidden="true">
-            <span class="monogram">BP</span>
-            <span class="fallback-note">Your photo here</span>
-          </div>
-        </div>
-        <figcaption class="sr-only">Portrait of Brian Paiement</figcaption>
-      </figure>
-
-      <section class="intro" aria-labelledby="name">
-        <h1 id="name">Brian <em>Paiement</em></h1>
-        <div class="rule" aria-hidden="true"><span style="--w:18"></span><span style="--w:3"></span><span style="--w:2"></span><span style="--w:1"></span></div>
-
-        <nav class="socials" aria-label="Social links">
-          <a class="social" href="https://x.com/brianpaiement" target="_blank" rel="me noopener noreferrer" aria-label="Brian Paiement on X (@brianpaiement)" data-label="X">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
-          </a>
-          <a class="social" href="https://www.instagram.com/brianpaiement" target="_blank" rel="me noopener noreferrer" aria-label="Brian Paiement on Instagram (@brianpaiement)" data-label="Instagram">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a class="social" href="https://www.threads.net/@brianpaiement" target="_blank" rel="me noopener noreferrer" aria-label="Brian Paiement on Threads (@brianpaiement)" data-label="Threads">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>
-          </a>
-          <a class="social" href="https://github.com/bpaiement" target="_blank" rel="me noopener noreferrer" aria-label="Brian Paiement on GitHub (@bpaiement)" data-label="GitHub">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          </a>
-        </nav>
-      </section>
+  <header class="topbar">
+    <a class="id" href="#top">
+      <span class="id-name">Brian <b>Paiement</b></span>
+    </a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Primary">
+        <a class="br" href="#work">work</a>
+      </nav>
+      <button type="button" class="br theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+        <span class="to-dark">dark</span>
+        <span class="to-light">light</span>
+      </button>
     </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 class="stack">
+          <span class="rv" style="--d:.05s">Walking through the <em>wilderness,</em></span>
+          <span class="rv" style="--d:.15s">but <span class="not-alone">not alone.</span></span>
+        </h1>
+      </div>
+
+      <aside class="hero-side rv" style="--d:.3s">
+        <div class="latest">
+          <span class="label">Latest project</span>
+          <a class="br" href="https://wordandwheat.com" target="_blank" rel="noopener noreferrer">visit word &amp; wheat <span aria-hidden="true">&nearr;</span></a>
+        </div>
+        <div class="photo-slot">
+          <img src="assets/brian.webp" width="800" height="1000" alt="Brian Paiement with his dog" />
+        </div>
+      </aside>
+
+      <div class="hero-links">
+        <a class="br" href="#work">selected work</a>
+        <a class="br" href="https://www.instagram.com/brianpaiement" target="_blank" rel="me noopener noreferrer">instagram</a>
+        <a class="br" href="https://x.com/brianpaiement" target="_blank" rel="me noopener noreferrer">x</a>
+        <a class="br" href="https://github.com/bpaiement" target="_blank" rel="me noopener noreferrer">github</a>
+        <a class="scroll-cue" href="#mission" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="mission" id="mission" aria-label="Scripture">
+      <blockquote class="verse rv">
+        <p>I am the bread of life; he who comes to Me will not hunger, and he who believes in Me will never thirst.</p>
+      </blockquote>
+      <p class="ref rv" style="--d:.1s">– John 6:35 (NASB)</p>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <div class="rail" aria-hidden="true"><div class="rail-in"><span>selected work</span></div></div>
+      <h2 class="work-h rv" id="work-h">selected<br /><em>work.</em></h2>
+
+      <article class="project">
+        <figure class="safari rv px slow" aria-label="Screenshot of the wordandwheat.com home page">
+          <div class="safari-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 5V4a3 3 0 0 1 6 0v1h.5A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-7A1.5 1.5 0 0 1 1 9.5v-3A1.5 1.5 0 0 1 2.5 5zm1.2 0h3.6V4a1.8 1.8 0 0 0-3.6 0z" fill="currentColor"/></svg>wordandwheat.com</span><span aria-hidden="true"></span></div>
+          <img class="shot" src="assets/hero-wordandwheat.webp" width="1440" height="900" alt="Word and Wheat home page showing the verse of the day" loading="lazy" />
+        </figure>
+        <div class="meta">
+          <p class="kicker rv">01 &middot; Website and iOS app</p>
+          <h3 class="wordmark rv">WORD &amp; WHEAT</h3>
+          <p class="blurb rv">Start with today's verse, then read the passage around it. Word and Wheat was made to help people slow down and spend real time in Scripture, reading God's Word in its full context, one day at a time.</p>
+          <p class="rv"><a class="br" href="https://wordandwheat.com" target="_blank" rel="noopener noreferrer">visit wordandwheat.com <span aria-hidden="true">&nearr;</span></a></p>
+          <p class="rv">
+            <a class="app-badge" href="https://apps.apple.com/app/id6838188758" target="_blank" rel="noopener noreferrer">
+              <img class="badge-light" src="assets/badge-app-store-black.svg" width="120" height="40" alt="Download on the App Store" />
+              <img class="badge-dark" src="assets/badge-app-store-white.svg" width="120" height="40" alt="" aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+      </article>
+
+      <article class="project flip">
+        <figure class="safari rv px slow" aria-label="Screenshot of the glenridgebiblechurch.org home page">
+          <div class="safari-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 5V4a3 3 0 0 1 6 0v1h.5A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-7A1.5 1.5 0 0 1 1 9.5v-3A1.5 1.5 0 0 1 2.5 5zm1.2 0h3.6V4a1.8 1.8 0 0 0-3.6 0z" fill="currentColor"/></svg>glenridgebiblechurch.org</span><span aria-hidden="true"></span></div>
+          <img class="shot" src="assets/hero-glenridge.webp" width="1440" height="900" alt="Glenridge Bible Church home page hero" loading="lazy" />
+        </figure>
+        <div class="meta">
+          <p class="kicker rv">02 &middot; Website</p>
+          <h3 class="rv">Glenridge Bible Church</h3>
+          <p class="blurb rv">A website for my home church, built so members and visitors alike can find what they need: when we gather, what's coming up, and how to get connected.</p>
+          <p class="rv"><a class="br" href="https://glenridgebiblechurch.org" target="_blank" rel="noopener noreferrer">visit glenridgebiblechurch.org <span aria-hidden="true">&nearr;</span></a></p>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="socials-block" aria-label="Social links">
+        <h2 class="label br rv">socials</h2>
+        <ul class="stackl">
+          <li class="rv"><a href="https://www.instagram.com/brianpaiement" target="_blank" rel="me noopener noreferrer" aria-label="Brian Paiement on Instagram"><span class="ltr" aria-hidden="true">I</span><span>Instagram</span><span class="h">@brianpaiement</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a></li>
+          <li class="rv"><a href="https://x.com/brianpaiement" target="_blank" rel="me noopener noreferrer" aria-label="Brian Paiement on X"><span class="ltr" aria-hidden="true">X</span><span>X</span><span class="h">@brianpaiement</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li>
+          <li class="rv"><a href="https://github.com/bpaiement" target="_blank" rel="me noopener noreferrer" aria-label="Brian Paiement on GitHub"><span class="ltr" aria-hidden="true">G</span><span>GitHub</span><span class="h">@bpaiement</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+        </ul>
+    </section>
   </main>
 
+  <footer class="foot">
+    <p class="big rv" aria-hidden="true">Brian <b>Paiement</b></p>
+    <small>&copy; 2026 Brian Paiement</small>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
